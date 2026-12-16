@@ -316,7 +316,8 @@ if ($TryGhInstall -and (Get-Command gh -ErrorAction SilentlyContinue)) {
                 Write-Success "Successfully installed gh-aw using gh extension install"
                 Write-Info "Installed version: $installedVersion"
                 if ($env:GITHUB_OUTPUT) {
-                    "installed_version=$installedVersion" | Add-Content -Path $env:GITHUB_OUTPUT
+                    $safeInstalledVersion = "$installedVersion" -replace "[`r`n]", ""
+                    "installed_version=$safeInstalledVersion" | Add-Content -Path $env:GITHUB_OUTPUT
                 }
                 exit 0
             }
@@ -510,5 +511,6 @@ if ($versionCheckResult.ExitCode -eq 124 -and $OSName -eq "windows") {
 }
 
 if ($env:GITHUB_OUTPUT) {
-    "installed_version=$Version" | Add-Content -Path $env:GITHUB_OUTPUT
+    $safeVersion = "$Version" -replace "[`r`n]", ""
+    "installed_version=$safeVersion" | Add-Content -Path $env:GITHUB_OUTPUT
 }

@@ -401,7 +401,8 @@ if [ "$TRY_GH_INSTALL" = true ] && command -v gh &> /dev/null; then
                     
                     # Set output for GitHub Actions
                     if [ -n "${GITHUB_OUTPUT}" ]; then
-                        echo "installed_version=${INSTALLED_VERSION}" >> "${GITHUB_OUTPUT}"
+                        SAFE_INSTALLED_VERSION=$(printf '%s' "${INSTALLED_VERSION}" | tr -d '\n\r')
+                        echo "installed_version=${SAFE_INSTALLED_VERSION}" >> "${GITHUB_OUTPUT}"
                     fi
                     
                     exit 0
@@ -646,5 +647,6 @@ $BINARY_EXEC_TIMEOUT "$BINARY_PATH" version || print_warning "Version check time
 
 # Set output for GitHub Actions
 if [ -n "${GITHUB_OUTPUT}" ]; then
-    echo "installed_version=${VERSION}" >> "${GITHUB_OUTPUT}"
+    SAFE_VERSION=$(printf '%s' "${VERSION}" | tr -d '\n\r')
+    echo "installed_version=${SAFE_VERSION}" >> "${GITHUB_OUTPUT}"
 fi
